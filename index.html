@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Mi Colección Yu-Gi-Oh!</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#2a3b57;--txt:#eef4ff;--muted:#a8b6cc;--gold:#f3c969;--blue:#72b7ff;--red:#ff8d8d;--green:#7fe0ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172943 0,#0b1220 48%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 18px 18px;max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.2px}h1 span{color:var(--gold)}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1100px;margin:auto;padding:0 18px 36px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 18px}.stat,.panel{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px}.stat{padding:14px}.stat b{display:block;font-size:25px;color:var(--gold)}.stat small{color:var(--muted)}
+.panel{padding:17px;margin-bottom:15px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);padding:10px 13px;font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--gold);color:#1a2230;border-color:var(--gold)}button.danger{color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}input,select{background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;min-width:0}input[type=search]{flex:1;min-width:190px}input[type=number]{width:86px}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.notice{padding:11px 13px;border-radius:10px;background:#1b2a40;color:#cbd8ea;margin:10px 0}.notice.error{color:#ffc0c0;border:1px solid #75434b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}.card{display:flex;gap:11px;padding:11px;background:#101a2b;border:1px solid var(--line);border-radius:13px;min-width:0}.card img{width:82px;height:119px;object-fit:cover;border-radius:6px;background:#26354a}.card .info{min-width:0;flex:1}.card h3{font-size:14px;margin:0 0 5px;line-height:1.3}.card p{font-size:12px;color:var(--muted);margin:3px 0;overflow-wrap:anywhere}.card .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}.card button{padding:7px 9px;font-size:12px}.pill{display:inline-block;font-size:11px;color:var(--gold);border:1px solid #75643c;border-radius:20px;padding:3px 7px;margin:2px 3px 2px 0}
+.progress{height:10px;background:#26354a;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:linear-gradient(90deg,#d8a83d,#ffe29a);width:0}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;margin-top:12px}
+footer{max-width:1100px;margin:auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.uploadbox{border:1px dashed #657b9c;border-radius:12px;padding:12px;background:#0d1829;margin-top:10px}
+.uploadbox label{display:inline-block;background:#1c2d46;border:1px solid var(--line);padding:9px 11px;border-radius:9px;cursor:pointer;margin:4px 5px 4px 0}
+.uploadbox input{display:none}
+.preview{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}
+.preview img{width:76px;height:108px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.waifu{color:#ffb4dc;border-color:#8b4d75}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.albumcard{display:block;padding:10px;background:linear-gradient(145deg,#25172d,#111b2d);border:1px solid #714b70;border-radius:14px}
+.albumcard img{width:100%;height:190px;object-fit:contain;background:#0a1020;border-radius:9px}
+.albumcard h3{margin:8px 0 3px;font-size:14px}
+.albumcard p{margin:3px 0;color:var(--muted);font-size:12px}
+.chips button{font-size:12px;padding:8px 10px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.card img{width:72px;height:105px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waifu Collection">
+<meta name="application-name" content="Yu-Gi-Oh! Waifu Collection">
+<meta name="theme-color" content="#101827">
+
+</head>
+<body>
+<header>
+<h1>MI COLECCIÓN <span>YU-GI-OH!</span></h1>
+<p>Organiza tus cartas, controla repetidas y descubre cuáles te faltan.</p>
+</header>
+<main>
+<section class="stats">
+ <div class="stat"><b id="totalKinds">0</b><small>Cartas diferentes</small></div>
+ <div class="stat"><b id="totalCopies">0</b><small>Copias en colección</small></div>
+ <div class="stat"><b id="missing">0</b><small>Cartas pendientes*</small></div>
+ <div class="stat"><b id="percent">0%</b><small>Progreso del catálogo cargado</small></div>
+</section>
+<div class="panel">
+ <div class="tabs">
+  <button class="tab active" data-tab="search">Buscar cartas</button>
+  <button class="tab" data-tab="collection">Mi colección</button>
+  <button class="tab" data-tab="missingTab">Me faltan</button>
+  <button class="tab" data-tab="album">Álbum waifu</button>
+  <button class="tab" data-tab="backup">Importar / exportar</button>
+ </div>
+ <section id="search">
+  <h2>Buscar en el catálogo</h2>
+  <div class="row">
+   <input id="query" type="search" placeholder="Nombre de carta, por ejemplo Dark Magician">
+   <button class="primary" id="searchBtn">Buscar</button>
+  </div>
+  <div class="note">Catálogo online de YGOPRODeck con accesos rápidos a cartas y arquetipos populares entre quienes coleccionan personajes femeninos (“waifu”). Puedes marcar manualmente cualquier carta como waifu: es una clasificación de tu colección, no una categoría oficial del juego.</div>
+  <div class="chips" id="waifuChips">
+   <button data-quick="Dark Magician Girl">Dark Magician Girl</button>
+   <button data-quick="Harpie">Harpies</button>
+   <button data-quick="Witchcrafter">Witchcrafter</button>
+   <button data-quick="Sky Striker Ace - Raye">Raye</button>
+   <button data-quick="Live☆Twin">Live☆Twin</button>
+   <button data-quick="Exosister">Exosister</button>
+   <button data-quick="Dragonmaid">Dragonmaid</button>
+   <button data-quick="Traptrix">Traptrix</button>
+   <button data-quick="Marincess">Marincess</button>
+   <button data-quick="Rikka">Rikka</button>
+   <button data-quick="Labrynth">Labrynth</button>
+   <button data-quick="Charmers">Charmers</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button id="manualBtn">+ Añadir carta manualmente</button>
+  </div>
+  <div class="uploadbox">
+   <b>📷 Escanear o anexar una imagen</b>
+   <div class="note">Usa la cámara para fotografiar una carta física o selecciona una imagen guardada. La imagen se adjuntará a una carta nueva o a una carta existente.</div>
+   <label>📸 Abrir cámara<input id="cameraFile" type="file" accept="image/*" capture="environment"></label>
+   <label>🖼️ Elegir imagen<input id="galleryFile" type="file" accept="image/*"></label>
+   <div id="imagePreview" class="preview"></div>
+   <div class="row" style="margin-top:8px">
+    <button class="primary" id="recognizeBtn">✨ Reconocer carta con foto</button>
+    <button id="retryOcrBtn">Volver a leer texto</button>
+   </div>
+   <div id="recognitionStatus" class="note" aria-live="polite">Toma o selecciona una foto y pulsa “Reconocer carta con foto”.</div>
+   <div id="recognitionMatches" class="grid"></div>
+   <div class="row" style="margin-top:8px">
+    <input id="imageCardName" placeholder="Nombre de la carta (también puedes escribirlo)" style="flex:1">
+    <button class="primary" id="saveImageCard">Guardar imagen y carta</button>
+   </div>
+   <div class="note">La app reduce el tamaño de la foto para que ocupe menos espacio. Para escaneos más nítidos, fotografía la carta de frente, con buena luz y sin reflejos.</div>
+  </div>
+  <div id="manualForm" class="notice hidden">
+   <h3 style="margin:0 0 10px">Registro manual inteligente</h3>
+   <div class="row">
+    <input id="manualName" placeholder="Nombre de la carta (obligatorio)" style="flex:1" autocomplete="off">
+    <select id="manualType" style="flex:1;min-width:150px"><option value="Monstruo">Monstruo</option><option value="Magia">Magia</option><option value="Trampa">Trampa</option></select>
+    <input id="manualCode" placeholder="Código / edición (opcional)" style="flex:1">
+    <input id="manualSet" placeholder="Expansión / sobre (opcional)" style="flex:1">
+    <select id="manualRarity"><option value="">Rareza (opcional)</option><option>Common</option><option>Rare</option><option>Super Rare</option><option>Ultra Rare</option><option>Secret Rare</option><option>Prismatic Secret Rare</option><option>Starlight Rare</option><option>Collector's Rare</option><option>Quarter Century Secret Rare</option></select>
+    <select id="manualArtRole"><option value="">Presencia waifu en ilustración (opcional)</option><option value="protagonista">Protagonista</option><option value="secundaria">Personaje secundario</option><option value="fondo">Aparece al fondo / pequeña</option><option value="grupo">Varias waifus</option><option value="acompañante">Acompaña a otros personajes</option></select>
+    <label class="note"><input id="manualWaifu" type="checkbox" style="width:auto;min-width:auto"> Marcar como waifu</label>
+   </div>
+   <div class="uploadbox">
+    <b>Imagen de la carta (opcional)</b>
+    <label>🖼️ Elegir imagen<input id="manualImageFile" type="file" accept="image/*"></label>
+    <div id="manualImagePreview" class="preview"></div>
+    <div class="note">No necesitas escanear ni buscar en el catálogo. Escribe el nombre, elige el tipo y guarda directamente.</div>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <button class="primary" id="saveManual">Guardar directamente en mi colección</button>
+    <button id="cancelManual">Cancelar</button>
+   </div>
+  </div>
+  <div id="searchStatus" class="note" aria-live="polite"></div>
+  <div id="results" class="grid"></div>
+ </section>
+ <section id="collection" class="hidden">
+  <h2>Mi colección</h2>
+  <div class="row">
+   <input id="filterCollection" type="search" placeholder="Filtrar mi colección..." style="flex:1">
+   <select id="sortCollection"><option value="name">Ordenar: nombre</option><option value="qty">Mayor cantidad</option><option value="recent">Añadidas recientemente</option></select>
+   <select id="waifuFilter"><option value="all">Todas</option><option value="waifu">Solo waifus</option><option value="other">Sin marcar waifu</option></select>
+   <select id="setFilter"><option value="all">Todas las expansiones</option></select>
+  </div>
+  <div id="collectionList" class="grid"></div>
+  <div class="notice" id="collectionValue">Valor estimado: $0.00 (MXN). Introduce tus propios valores; no es una cotización de mercado.</div>
+ </section>
+ <section id="missingTab" class="hidden">
+  <h2>Cartas que me faltan</h2>
+  <p class="note">La lista de faltantes se calcula sobre las cartas que hayas consultado o añadido al catálogo de referencia. No representa automáticamente todas las cartas existentes del juego.</p>
+  <div class="row"><input id="filterMissing" type="search" placeholder="Buscar entre las cartas pendientes..." style="flex:1"></div>
+  <div id="missingList" class="grid"></div>
+ </section>
+ <section id="album" class="hidden">
+  <h2>Álbum visual de waifus</h2>
+  <p class="note">Incluye monstruos femeninos y también cartas de Magia/Trampa donde aparezca una waifu: protagonista, secundaria, pequeña, al fondo o acompañando a otros personajes. La clasificación de la ilustración la confirmas tú; la app no puede asegurar automáticamente que detectó un personaje pequeño o de fondo.</p>
+  <div class="row"><select id="albumSetFilter"><option value="all">Todas las expansiones</option></select><select id="albumRarityFilter"><option value="all">Todas las rarezas</option><option>Common</option><option>Rare</option><option>Super Rare</option><option>Ultra Rare</option><option>Secret Rare</option><option>Prismatic Secret Rare</option><option>Starlight Rare</option><option>Collector's Rare</option><option>Quarter Century Secret Rare</option></select></div>
+  <div id="albumList" class="grid"></div>
+ </section>
+ <section id="backup" class="hidden">
+  <h2>Respaldo de colección</h2>
+  <p class="note">Tus datos se guardan en este navegador. Exporta una copia periódicamente para no perder tu colección si borras los datos del navegador o cambias de dispositivo.</p>
+  <div class="row">
+   <button class="primary" id="exportBtn">Descargar respaldo JSON</button>
+   <label class="tab" for="importFile">Importar respaldo JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
+  <div id="backupStatus" class="notice">No se envía tu colección a ningún servidor.</div>
+  <button class="danger" id="clearBtn">Borrar toda mi colección</button>
+ </section>
+</div>
+<div class="panel">
+ <strong>Progreso de tu colección</strong>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="note" id="progressText">Añade cartas a tu catálogo de referencia para comenzar.</div>
+</div>
+</main>
+<footer>*Las cartas pendientes son las cartas del catálogo de referencia que has agregado o consultado y todavía no tienes. El catálogo completo mundial es muy amplio; esta app busca en línea, pero no descarga todas las cartas de golpe.</footer>
+<script>
+const API='https://db.ygoprodeck.com/api/v7/cardinfo.php';
+const STORE='yugioh_collection_v1';
+let state=load();
+let manualPendingImage='';
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{cards:{}}}catch(e){return {cards:{}}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));renderStats()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cardKey(c){return c.id?'id:'+c.id:'manual:'+((c.name||'').toLowerCase()+'|'+(c.code||'').toLowerCase())}
+function addReference(c){let key=cardKey(c);if(!state.cards[key])state.cards[key]={...c,qty:0,added:Date.now()};save();return key}
+function renderStats(){let a=Object.values(state.cards),owned=a.filter(c=>c.qty>0);let copies=a.reduce((n,c)=>n+(+c.qty||0),0);let miss=a.filter(c=>c.qty===0).length;let pct=a.length?Math.round(owned.length/a.length*100):0;
+ document.getElementById('totalKinds').textContent=owned.length;document.getElementById('totalCopies').textContent=copies;document.getElementById('missing').textContent=miss;document.getElementById('percent').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=a.length?`${owned.length} de ${a.length} cartas de referencia conseguidas (${pct}%).`:'Añade cartas a tu catálogo de referencia para comenzar.'}
+function cardHTML(c,key,mode){let img=c.userImage||c.image||'';let meta=[c.code,c.setName,c.rarity,c.type,c.race].filter(Boolean).join(' · ');return `<article class="card">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div style="width:82px;height:119px;background:#26354a;border-radius:6px;display:grid;place-items:center;color:#9eacc1;font-size:11px;text-align:center">Sin imagen</div>`}<div class="info"><h3>${esc(c.name)}</h3><p>${esc(meta||'Carta añadida manualmente')}</p>${c.waifu?'<span class="pill waifu">MONSTRUO WAIFU</span>':''}${c.waifuArt?`<span class="pill waifu">ILUSTRACIÓN: ${esc(c.waifuArt)}</span>`:''}${c.attribute?`<span class="pill">${esc(c.attribute)}</span>`:''}<p>${c.setName?`Expansión: ${esc(c.setName)}`:''} ${c.rarity?`· ${esc(c.rarity)}`:''}</p><p>${c.qty>0?`Tienes: <b>${c.qty}</b>`:'No la tienes'}</p><p>${c.estimatedValue?`Valor/unidad: $${Number(c.estimatedValue).toFixed(2)} MXN`:''}</p><div class="actions">${mode==='search'?`<button class="primary" data-add="${esc(key)}">Añadir a referencia</button><button data-waifu="${esc(key)}">♡ Monstruo waifu</button><button data-artwaifu="${esc(key)}">✦ Waifu en ilustración</button>`:`<button data-minus="${esc(key)}">−</button><button data-plus="${esc(key)}">+</button><button data-waifu="${esc(key)}">♡ Monstruo</button><button data-artwaifu="${esc(key)}">✦ Ilustración</button><button data-photo="${esc(key)}">📷 Foto</button><button data-value="${esc(key)}">$ Valor</button><button class="danger" data-remove="${esc(key)}">Quitar</button>`}</div></div></article>`}
+function renderCollection(){let q=document.getElementById('filterCollection').value.toLowerCase();let sort=document.getElementById('sortCollection').value;let wf=document.getElementById('waifuFilter')?.value||'all';let sf=document.getElementById('setFilter')?.value||'all';let arr=Object.entries(state.cards).filter(([k,c])=>c.qty>0&&c.name.toLowerCase().includes(q)&&(wf==='all'||(wf==='waifu'?!!c.waifu:!c.waifu))&&(sf==='all'||(c.setName||'Sin expansión')===sf));arr.sort((a,b)=>sort==='qty'?b[1].qty-a[1].qty:sort==='recent'?b[1].added-a[1].added:a[1].name.localeCompare(b[1].name));document.getElementById('collectionList').innerHTML=arr.length?arr.map(([k,c])=>cardHTML(c,k,'owned')).join(''):'<div class="empty">Todavía no has registrado cartas en tu colección.</div>'}
+function renderMissing(){let q=document.getElementById('filterMissing').value.toLowerCase();let arr=Object.entries(state.cards).filter(([k,c])=>c.qty===0&&c.name.toLowerCase().includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name));document.getElementById('missingList').innerHTML=arr.length?arr.map(([k,c])=>cardHTML(c,k,'owned')).join(''):'<div class="empty">¡No hay cartas pendientes en tu catálogo de referencia!</div>'}
+function renderAll(){renderStats();refreshSetFilters();renderCollection();renderMissing();renderAlbum();updateCollectionValue()}
+function switchTab(tab){document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['search','collection','missingTab','album','backup'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==tab))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+async function search(){let q=document.getElementById('query').value.trim();if(!q)return;let status=document.getElementById('searchStatus'),out=document.getElementById('results');status.textContent='Buscando en el catálogo…';out.innerHTML='';document.getElementById('searchBtn').disabled=true;
+ try{let url=API+'?fname='+encodeURIComponent(q)+'&num=40&offset=0';let r=await fetch(url);if(!r.ok)throw new Error(r.status===400?'No se encontraron cartas con ese nombre.':'No fue posible consultar el catálogo.');let data=await r.json();let list=(data.data||[]).slice(0,40);let keys=list.map(c=>{let primary=(c.card_sets||[])[0]||{};let obj={id:c.id,name:c.name,code:primary.set_code||'',setName:primary.set_name||'',rarity:primary.set_rarity||'',type:c.type,race:c.race,attribute:c.attribute,image:c.card_images?.[0]?.image_url_small||c.card_images?.[0]?.image_url||''};return [addReference(obj),obj]});out.innerHTML=keys.map(([k,c])=>cardHTML(c,k,'search')).join('');status.textContent=`Se encontraron ${keys.length} resultados. Pulsa “Añadir a referencia” para incluir cada carta en tu comparación.`;renderAll();
+ }catch(e){status.textContent=e.message+' Comprueba tu conexión o añade la carta manualmente.';status.className='note';}
+ finally{document.getElementById('searchBtn').disabled=false}}
+document.getElementById('searchBtn').onclick=search;document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+document.getElementById('manualBtn').onclick=()=>document.getElementById('manualForm').classList.remove('hidden');document.getElementById('cancelManual').onclick=()=>document.getElementById('manualForm').classList.add('hidden');
+document.getElementById('saveManual').onclick=()=>{let name=document.getElementById('manualName').value.trim(),code=document.getElementById('manualCode').value.trim();if(!name){alert('Escribe el nombre de la carta.');document.getElementById('manualName').focus();return}let setName=document.getElementById('manualSet').value.trim(),rarity=document.getElementById('manualRarity').value,artRole=document.getElementById('manualArtRole').value,type=document.getElementById('manualType').value,waifu=document.getElementById('manualWaifu').checked;let card={name,code,setName,rarity,type,waifu,waifuArt:artRole,source:'manual'};let k=cardKey(card);if(!state.cards[k])state.cards[k]={...card,qty:1,added:Date.now()};else{state.cards[k].qty=(+state.cards[k].qty||0)+1;Object.assign(state.cards[k],{type,waifu,waifuArt:artRole||state.cards[k].waifuArt||''});}if(manualPendingImage)state.cards[k].userImage=manualPendingImage;save();renderAll();['manualName','manualCode','manualSet'].forEach(id=>document.getElementById(id).value='');document.getElementById('manualType').value='Monstruo';document.getElementById('manualRarity').value='';document.getElementById('manualArtRole').value='';document.getElementById('manualWaifu').checked=false;document.getElementById('manualImageFile').value='';document.getElementById('manualImagePreview').innerHTML='';manualPendingImage='';document.getElementById('manualForm').classList.add('hidden');document.getElementById('searchStatus').textContent='Carta guardada directamente en Mi colección. No se necesitó OCR ni catálogo.';switchTab('collection')};
+document.addEventListener('click',e=>{let t=e.target;if(t.dataset.add){let c=state.cards[t.dataset.add];if(c){c.qty=Math.max(1,c.qty||0);save();t.textContent='Añadida ✓';t.disabled=true;renderAll()}}if(t.dataset.plus){state.cards[t.dataset.plus].qty++;save();renderAll()}if(t.dataset.minus){let c=state.cards[t.dataset.minus];c.qty=Math.max(0,c.qty-1);save();renderAll()}if(t.dataset.remove){let c=state.cards[t.dataset.remove];if(confirm(`¿Quitar "${c.name}" del catálogo de referencia y de tu colección?`)){delete state.cards[t.dataset.remove];save();renderAll()}}});
+document.getElementById('filterCollection').oninput=renderCollection;document.getElementById('sortCollection').onchange=renderCollection;document.getElementById('filterMissing').oninput=renderMissing;
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-coleccion-yugioh.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupStatus').textContent='Respaldo descargado correctamente.'};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.cards||typeof d.cards!=='object')throw new Error();state=d;save();renderAll();document.getElementById('backupStatus').textContent='Respaldo importado correctamente.'}catch(err){document.getElementById('backupStatus').textContent='El archivo no parece ser un respaldo válido.'}e.target.value=''};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('¿Seguro que deseas borrar todas las cartas guardadas? Esta acción no se puede deshacer.')){state={cards:{}};save();renderAll();document.getElementById('backupStatus').textContent='Colección borrada.'}};
+
+
+// Reconocimiento asistido: OCR en el navegador + búsqueda y confirmación en YGOPRODeck.
+// Requiere conexión para cargar Tesseract.js y consultar el catálogo.
+let recognizedCandidates=[];
+async function ensureTesseract(){
+ if(window.Tesseract)return window.Tesseract;
+ await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('No se pudo cargar el motor OCR. Comprueba tu conexión.'));document.head.appendChild(s)});
+ return window.Tesseract;
+}
+async function runRecognition(){
+ if(!pendingImage){alert('Primero toma una foto o elige una imagen.');return}
+ const status=document.getElementById('recognitionStatus'),matches=document.getElementById('recognitionMatches');
+ const btn=document.getElementById('recognizeBtn');btn.disabled=true;matches.innerHTML='';
+ try{
+  status.textContent='Preparando reconocimiento de texto…';
+  const T=await ensureTesseract();
+  const worker=await T.createWorker('eng');
+  status.textContent='Leyendo el texto de la carta…';
+  const result=await worker.recognize(pendingImage);
+  await worker.terminate();
+  const raw=(result.data.text||'').split(/\n/).map(x=>x.trim()).filter(x=>x.length>2);
+  // Los nombres suelen aparecer en las primeras líneas de la carta.
+  const candidates=raw.slice(0,7).sort((a,b)=>b.length-a.length);
+  status.textContent=candidates.length?'Texto detectado: '+candidates.slice(0,4).join(' | '):'No se pudo leer texto con claridad. Prueba otra foto o escribe el nombre manualmente.';
+  let queries=[...candidates.slice(0,4)];
+  // Priorizar líneas breves, que suelen corresponder al nombre impreso.
+  queries.sort((a,b)=>a.length-b.length);
+  let found=new Map();
+  for(const q of queries.slice(0,3)){
+   try{
+    const res=await fetch(API+'?fname='+encodeURIComponent(q));
+    if(!res.ok)continue;
+    const data=await res.json();
+    (data.data||[]).slice(0,8).forEach(c=>found.set(c.id,c));
+   }catch(e){}
+  }
+  recognizedCandidates=[...found.values()].slice(0,12);
+  matches.innerHTML=recognizedCandidates.length?recognizedCandidates.map(c=>{
+   let im=c.card_images?.[0]?.image_url_small||'';
+   let sets=c.card_sets||[];
+   return `<article class="card">${im?`<img src="${esc(im)}" alt="">`:''}<div class="info"><h3>${esc(c.name)}</h3><p>${esc(c.type||'')} · ${esc(c.race||'')}</p><p>${sets.slice(0,2).map(s=>esc(s.set_name+' / '+s.set_rarity+' / '+s.set_code)).join('<br>')}</p><div class="actions"><button class="primary" data-recognized="${c.id}">Confirmar esta carta</button></div></div></article>`
+  }).join(''):'<div class="empty">No encontré coincidencias fiables. Intenta una foto más nítida o escribe el nombre manualmente.</div>';
+ }catch(e){status.textContent=e.message||'No se pudo reconocer la carta.'}
+ finally{btn.disabled=false}
+}
+document.getElementById('recognizeBtn').onclick=runRecognition;
+document.getElementById('retryOcrBtn').onclick=runRecognition;
+document.addEventListener('click',e=>{
+ const id=e.target.dataset.recognized;if(!id)return;
+ const c=recognizedCandidates.find(x=>String(x.id)===String(id));if(!c)return;
+ const firstSet=(c.card_sets||[])[0]||{};
+ const key=addReference({id:c.id,name:c.name,code:firstSet.set_code||'',setName:firstSet.set_name||'',rarity:firstSet.set_rarity||'',type:c.type,race:c.race,attribute:c.attribute,image:c.card_images?.[0]?.image_url_small||'',waifu:false});
+ state.cards[key].userImage=pendingImage;
+ document.getElementById('imageCardName').value=c.name;
+ save();renderAll();
+ document.getElementById('recognitionStatus').textContent='Carta identificada y añadida al catálogo de referencia. Revisa nombre, edición y rareza; luego registra tus copias en “Mi colección”.';
+ document.getElementById('recognitionMatches').innerHTML='';
+});
+
+
+function uniqueSets(){return [...new Set(Object.values(state.cards).map(c=>c.setName||'Sin expansión'))].sort((a,b)=>a.localeCompare(b))}
+function refreshSetFilters(){
+ const sets=uniqueSets();
+ ['setFilter','albumSetFilter'].forEach(id=>{let el=document.getElementById(id);if(!el)return;let old=el.value||'all';el.innerHTML='<option value="all">Todas las expansiones</option>'+sets.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');el.value=sets.includes(old)?old:'all'});
+}
+function renderAlbum(){
+ const sf=document.getElementById('albumSetFilter').value,rf=document.getElementById('albumRarityFilter').value;
+ const arr=Object.entries(state.cards).filter(([k,c])=>(c.waifu||!!c.waifuArt)&&c.qty>0&&(sf==='all'||(c.setName||'Sin expansión')===sf)&&(rf==='all'||c.rarity===rf));
+ document.getElementById('albumList').innerHTML=arr.length?arr.map(([k,c])=>`<article class="albumcard">${(c.userImage||c.image)?`<img src="${esc(c.userImage||c.image)}" alt="${esc(c.name)}">`:'<div class="empty">Sin imagen</div>'}<h3>${esc(c.name)}</h3><p>${esc(c.setName||'Expansión no indicada')}</p><p>${esc(c.rarity||'Rareza no indicada')} · ${c.qty} copia(s)</p><p>Presencia: ${esc(c.waifuArt||'Monstruo waifu')}</p></article>`).join(''):'<div class="empty">Todavía no tienes cartas waifu registradas en tu colección. Marca una carta como waifu y registra al menos una copia.</div>';
+}
+function updateCollectionValue(){
+ const total=Object.values(state.cards).reduce((n,c)=>n+(Number(c.estimatedValue)||0)*(Number(c.qty)||0),0);
+ document.getElementById('collectionValue').textContent=`Valor estimado declarado por ti: $${total.toFixed(2)} MXN. Es una suma de tus valores manuales, no un precio de mercado verificado.`;
+}
+
+// Accesos rápidos al catálogo orientado a personajes/arquetipos femeninos.
+document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('query').value=b.dataset.quick;search()}));
+document.getElementById('waifuFilter').onchange=renderCollection;
+document.getElementById('setFilter').onchange=renderCollection;
+document.getElementById('albumSetFilter').onchange=renderAlbum;
+document.getElementById('albumRarityFilter').onchange=renderAlbum;
+
+// Imagen desde cámara o galería: se comprime y se guarda junto a la ficha de la carta.
+let pendingImage='';
+function compressImage(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(new Error('Selecciona una imagen válida.'));let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let max=900,scale=Math.min(1,max/Math.max(img.width,img.height));let canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.78))};img.onerror=()=>reject(new Error('No se pudo leer la imagen.'));img.src=reader.result};reader.onerror=()=>reject(new Error('No se pudo cargar el archivo.'));reader.readAsDataURL(file)})}
+document.getElementById('manualImageFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{manualPendingImage=await compressImage(file);document.getElementById('manualImagePreview').innerHTML=`<img src="${manualPendingImage}" alt="Vista previa de la carta">`}catch(err){alert(err.message);e.target.value=''}};
+async function pickImage(file){try{pendingImage=await compressImage(file);document.getElementById('imagePreview').innerHTML=`<img src="${pendingImage}" alt="Vista previa">`;document.getElementById('recognitionMatches').innerHTML='';document.getElementById('recognitionStatus').textContent='Imagen lista para reconocer.';document.getElementById('searchStatus').textContent='Imagen lista. Escribe el nombre de la carta y pulsa “Guardar imagen y carta”.'}catch(e){alert(e.message)}}
+document.getElementById('cameraFile').onchange=e=>{if(e.target.files[0])pickImage(e.target.files[0]);e.target.value=''};
+document.getElementById('galleryFile').onchange=e=>{if(e.target.files[0])pickImage(e.target.files[0]);e.target.value=''};
+document.getElementById('saveImageCard').onclick=()=>{let name=document.getElementById('imageCardName').value.trim();if(!pendingImage){alert('Primero toma una foto o elige una imagen.');return}if(!name){alert('Escribe el nombre de la carta.');return}let key=window.pendingPhotoKey||addReference({name,waifu:false});state.cards[key].userImage=pendingImage;window.pendingPhotoKey=null;save();renderAll();document.getElementById('imageCardName').value='';document.getElementById('imagePreview').innerHTML='';document.getElementById('recognitionMatches').innerHTML='';document.getElementById('recognitionStatus').textContent='Imagen guardada.';pendingImage='';document.getElementById('searchStatus').textContent='Carta e imagen guardadas en tu colección de referencia. Puedes marcarla como waifu y registrar copias desde Mi colección.'};
+document.addEventListener('click',e=>{let t=e.target;if(t.dataset.waifu){let c=state.cards[t.dataset.waifu];if(c){c.waifu=!c.waifu;save();renderAll();if(document.getElementById('search').classList.contains('hidden')===false)searchStatus.textContent=c.waifu?'Marcada como monstruo waifu.':'Se quitó la marca de monstruo waifu.'}}if(t.dataset.artwaifu){let c=state.cards[t.dataset.artwaifu];if(c){let opts=['protagonista','secundaria','fondo','grupo','acompañante'];let current=c.waifuArt||'';let choice=prompt('Clasifica la presencia de la waifu en la ilustración:\n1 = Protagonista\n2 = Personaje secundario\n3 = Aparece al fondo o pequeña\n4 = Varias waifus\n5 = Acompaña a otros personajes\n0 = Quitar clasificación',current?String(opts.indexOf(current)+1):'3');if(choice!==null){let n=Number(choice);if(n===0)c.waifuArt='';else if(Number.isInteger(n)&&n>=1&&n<=5)c.waifuArt=opts[n-1];else{alert('Opción no válida.');return}save();renderAll()}}}if(t.dataset.value){let key=t.dataset.value;let current=state.cards[key].estimatedValue||'';let v=prompt('Introduce tu valor estimado por copia en pesos mexicanos (MXN). No se consulta el mercado.',current);if(v!==null){let num=Number(v);if(!Number.isFinite(num)||num<0){alert('Introduce un importe válido.');return}state.cards[key].estimatedValue=num;save();renderAll()}}if(t.dataset.photo){let key=t.dataset.photo;document.getElementById('imageCardName').value=state.cards[key].name;document.getElementById('cameraFile').click();switchTab('search');window.pendingPhotoKey=key}});
+
+renderAll();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+
+</body></html>
