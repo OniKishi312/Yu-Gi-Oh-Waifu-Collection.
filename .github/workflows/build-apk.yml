@@ -1,3 +1,4 @@
+
 name: Generar APK Android
 
 on:
@@ -21,7 +22,9 @@ jobs:
           java-version: '17'
 
       - name: Preparar Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -30,8 +33,9 @@ jobs:
 
       - name: Extraer proyecto Android
         run: |
-          mkdir android-project
-          unzip -o YuGiOh_Waifu_Collection_Android_Project.zip -d android-project
+          mkdir -p android-project
+          unzip -o "YuGiOh_Waifu_Collection_Android_Project-4.zip" -d android-project
+          find android-project -maxdepth 3 -type f | head -80
 
       - name: Construir APK
         working-directory: android-project
@@ -41,4 +45,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: YuGiOh-Waifu-Collection-APK
-          path: android-project/app/build/outputs/apk/debug/app-debug.apk
+          path: android-project/**/app/build/outputs/apk/debug/app-debug.apk
